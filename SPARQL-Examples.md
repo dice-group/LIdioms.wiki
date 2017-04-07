@@ -5,7 +5,7 @@ Here, we outline selected application scenarios for LIDIOMS.
 
 The first use case for our data set is exploratory in nature. Machine translation agents are commonly in need of expressions that have a certain meaning. Using a simple SPARQL query over LIdioms enables these potential agents to easily find idioms which contain a keyword of choice. 
 
-For example, \autoref{lst:lst2} shows a SPARQL query for retrieving English, Italian and Russian idioms which contains the verb > to deceive in their definitions. 
+For example, the SPARQL query below retrieves English, Italian and Russian idioms which contains the verb > to deceive in their definitions. 
 
     SELECT ?label ?definition
      WHERE { 
