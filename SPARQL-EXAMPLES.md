@@ -20,29 +20,29 @@ LIdioms provides information about the place of usage of each idiom. For instanc
 By being aware of the place of origin of an idiom, translators are now empowered to translate an idiom to the right idiom for a given target group.  
 The following SPARQL query retrieves all idioms from England.    
 
-`SELECT ?idiom ?label`
-`WHERE { `
-   `?idiom rdfs:label ?label;`
-             `lexvo:usedIn dbr:England .`
-`}`
+    SELECT ?idiom ?label
+     WHERE { 
+        ?idiom rdfs:label ?label;
+             lexvo:usedIn dbr:England .
+    }
 
 **Translating across languages**
 
 Another important use of LIdioms is to retrieve indirect translations. By indirect translation, we mean a translation which is based on another translation. Nevertheless, the power of RDF representation of LIdioms enables the induction of indirect translations through the English translations.
 For example, the SPARQL query below first finds the English translation of the German idiom "Zwei Fliegen mit einer Klappe schlagen", then it retrieves Russian idioms with equivalent English translations.
 
-`SELECT  ?idiom`
-`WHERE { `
-  `?i rdfs:label "zwei fliegen mit einer klappe schlagen"@de; `
-      `ontolex:sense ?sense.  `
-  `?trans vartrans:source ?sense;`
-           `vartrans:target ?target.`
-  `?transind vartrans:target ?target;`
-               `vartrans:source ?source.`
-  `?lex ontolex:sense ?source;`
-         `rdfs:label    ?idiom.`
- `FILTER( lang(?idiom) = "rus" ). `
-`}`
+    SELECT  ?idiom
+     WHERE { 
+       ?i rdfs:label "zwei fliegen mit einer klappe schlagen"@de; 
+           ontolex:sense ?sense.  
+       ?trans vartrans:source ?sense;
+           vartrans:target ?target.
+       ?transind vartrans:target ?target;
+           vartrans:source ?source.
+       ?lex ontolex:sense ?source;
+           rdfs:label    ?idiom.
+    FILTER( lang(?idiom) = "rus" ).
+    }
 
 **Third-party uses:** 
 
@@ -51,14 +51,13 @@ For example, the SPARQL query below first finds the English translation of the G
 LIdioms is linked to other data sets, from which we are able to retrieve additional idiom-related information.
 For example, the SPARQL query below for retrieving a given part-of-speech tag of the English idiom ``out of the blue" from the same resource exists in DBnary.
 
-`SELECT ?pos`
-    `WHERE { `
-      `?idiom rdfs:label "out of the blue"@en;`
-               `owl:sameAs ?ext_idiom.`
-      `SERVICE <http://kaiko.getalp.org/sparql> {`
-        `SELECT ?ext_idiom ?pos`
-        `WHERE{`
-          `?ext_idiom dbnary:partOfSpeech ?pos`
-        `}`
-    `}`
-`}`
+    SELECT ?pos
+        WHERE { 
+          ?idiom rdfs:label "out of the blue"@en;
+               owl:sameAs ?ext_idiom.
+        SERVICE <http://kaiko.getalp.org/sparql> {
+           SELECT ?ext_idiom ?pos WHERE{
+              ?ext_idiom dbnary:partOfSpeech ?pos
+            }
+        }
+    }
