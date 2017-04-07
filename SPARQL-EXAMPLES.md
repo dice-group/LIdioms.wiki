@@ -6,15 +6,14 @@ The first use case for our data set is exploratory in nature. Machine translatio
 
 For example, \autoref{lst:lst2} shows a SPARQL query for retrieving English, Italian and Russian idioms which contains the verb > to deceive in their definitions. 
 
-`SELECT ?label ?definition`
-`WHERE { `
-        `?idiom rdfs:label ?label.`
-        `?idiom ontolex:sense ?sense.`
-        `?sense ontolex:isLexicalizedSenseOf ?concept.`
-        `?concept skos:definition ?definition.`
-`FILTER(bif:contains(?definition, "deceive")) .`
-`FILTER( lang(?label) = "it" || lang(?label) = "en" || lang(?label) = "rus" ).}`
-
+SELECT ?label ?definition
+WHERE { 
+        ?idiom rdfs:label ?label.
+        ?idiom ontolex:sense ?sense.
+        ?sense ontolex:isLexicalizedSenseOf ?concept.
+        ?concept skos:definition ?definition.
+FILTER(bif:contains(?definition, "deceive")) .
+FILTER( lang(?label) = "it" || lang(?label) = "en" || lang(?label) = "rus" ).}
 
 **Idioms usage per area**
 LIdioms provides information about the place of usage of each idiom. For instance, the idiom "it's raining cats and dogs" has English as its language property and comes from England.
